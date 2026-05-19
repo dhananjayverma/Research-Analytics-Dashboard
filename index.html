@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Analytics Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- Local JS Libraries -->
+    <script src="jquery.min.js"></script>
+    <script src="highcharts.js"></script>
+    <script src="drilldown.js"></script>
+    <script src="exporting.js"></script>
+</head>
+<body class="body-gradient loaded">
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        
+        <!-- Header Profile Bar -->
+        <header id="header" class="clearfix">
+            <div class="nav-container">
+                
+                <!-- Left Brand & Sidebar Toggle -->
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="brand-logo-ims">
+                        <img src="./logo.png" class="brand-logo-img" alt="CU-IMS Logo" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=CU+IMS&background=DD1717&color=fff'">
+                    </div>
+                </div>
+
+                <!-- Center Search Bar -->
+                <div class="nav-center">
+                    <div class="search-pill-wrapper">
+                        <input type="text" class="search-pill-input" placeholder="Search & Bookmark your page" aria-label="Search page">
+                        <i class="fas fa-search search-pill-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Right Utilities -->
+                <div class="nav-right">
+                    
+                    <!-- Notification Bell -->
+                    <button class="nav-utility-btn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                    </button>
+
+                    <!-- Bookmarks / Diary Icon -->
+                    <button class="nav-utility-btn" aria-label="Bookmarks">
+                        <i class="fas fa-book"></i>
+                    </button>
+
+                    <!-- User Profile badge -->
+                    <div class="user-profile-badge">
+                        <span class="user-profile-name">Anjan</span>
+                        <img src="./anjan_avatar.png" class="user-profile-avatar" alt="Anjan Profile Pic" onerror="this.src='https://ui-avatars.com/api/?name=Anjan+Layek&background=DD1717&color=fff'">
+                    </div>
+
+                    <!-- Home button -->
+                    <button class="nav-utility-btn hover-primary" aria-label="Home">
+                        <i class="fas fa-home"></i>
+                    </button>
+
+                    <!-- Settings button -->
+                    <button class="nav-utility-btn hover-primary" aria-label="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Inner Content Area -->
+        <div class="inner-wrapper">
+            <div class="container-fluid">
+                
+                <!-- Page Title -->
+                <div class="form_header">
+                    <h4>Research Analytics Dashboard</h4>
+                    <p class="subtitle">Comprehensive overview of research metrics and performance</p>
+                </div>
+
+                <!-- Hidden Input Stores -->
+                <input type="hidden" id="ContentPlaceHolder1_hfChartData" value='[{"name":"Engineering","y":459,"drilldown":"cluster_1"},{"name":"Liberal Arts","y":11,"drilldown":"cluster_2"},{"name":"Management","y":43,"drilldown":"cluster_3"},{"name":"Sciences","y":226,"drilldown":"cluster_4"}]'>
+                <input type="hidden" id="ContentPlaceHolder1_hfDrillDownData" value='[{"id":"cluster_1","name":"Institution","data":[{"name":"AIT-CSE","y":246,"drilldown":"institution_5"},{"name":"UIC","y":38,"drilldown":"institution_12"},{"name":"UIE","y":421,"drilldown":"institution_14"}]},{"id":"cluster_2","name":"Institution","data":[{"name":"UIA","y":4,"drilldown":"institution_10"},{"name":"UIFVA","y":5,"drilldown":"institution_15"},{"name":"UILAH","y":1,"drilldown":"institution_17"},{"name":"UIMS","y":5,"drilldown":"institution_18"},{"name":"UITTR","y":1,"drilldown":"institution_22"}]},{"id":"cluster_3","name":"Institution","data":[{"name":"GSFA","y":6,"drilldown":"institution_6"},{"name":"MANAGEMENT-APEX","y":5,"drilldown":"institution_7"},{"name":"UILS","y":1,"drilldown":"institution_16"},{"name":"UITHM","y":1,"drilldown":"institution_23"},{"name":"USB","y":41,"drilldown":"institution_24"}]},{"id":"cluster_4","name":"Institution","data":[{"name":"UIAS","y":3,"drilldown":"institution_8"},{"name":"UIAHS","y":33,"drilldown":"institution_9"},{"name":"UIBT","y":24,"drilldown":"institution_11"},{"name":"UIPS","y":23,"drilldown":"institution_20"},{"name":"UIS","y":143,"drilldown":"institution_21"}]}]'>
+                
+                <!-- Year Buttons -->
+                <div class="buttons">
+                    <a id="ContentPlaceHolder1_btn2022" class="year-btn" href="#">2022</a>
+                    <a id="ContentPlaceHolder1_btn2023" class="year-btn" href="#">2023</a>
+                    <a id="ContentPlaceHolder1_btn2024" class="year-btn" href="#">2024</a>
+                    <a id="ContentPlaceHolder1_btn2025" class="year-btn" href="#">2025</a>
+                    <a id="ContentPlaceHolder1_btn2026" class="year-btn active" href="#">2026</a>
+                </div>
+
+                <!-- Highcharts Container -->
+                <div class="chart-card">
+                    <div id="container"></div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card card-outer shadow-sm filter-section">
+                    <div class="filter-header">
+                        <h5><i class="fas fa-sliders-h"></i> Filter Dashboard Data</h5>
+                        <p>Narrow down research analytics by specific clusters, departments, or categories</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3" id="ContentPlaceHolder1_upRP">
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Cluster</label>
+                                <select id="ddlCluster" class="form-control selectItem">
+                                    <option value="0">All Clusters</option>
+                                    <option value="1">Engineering</option>
+                                    <option value="2">Liberal Arts</option>
+                                    <option value="3">Management</option>
+                                    <option value="4">Sciences</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Institution</label>
+                                <select id="ddlInstitute" class="form-control selectItem">
+                                    <option value="0">All Institutions</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Department</label>
+                                <select id="ddlDepartment" class="form-control selectItem">
+                                    <option value="0">All Departments</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Faculty Category</label>
+                                <select id="ContentPlaceHolder1_ddlReserachType" class="form-control selectItem">
+                                    <option selected="selected" value="0">Select All</option>
+                                    <option value="R">UCRD Full Time</option>
+                                    <option value="H">UCRD Hybrid</option>
+                                    <option value="T">Teaching</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Academic Year</label>
+                                <select id="ContentPlaceHolder1_ddlAcaYear" class="form-control selectItem">
+                                    <option selected="selected" value="0">Select</option>
+                                    <option value="2026">2026</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 filter-group">
+                                <label class="fw-semibold">Semester</label>
+                                <select id="ContentPlaceHolder1_ddlSemester" class="form-control selectItem">
+                                    <option selected="selected" value="0">Select</option>
+                                    <option value="Odd">Odd</option>
+                                    <option value="Even">Even</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="search-action">
+                            <button id="ContentPlaceHolder1_btnSearch" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Container -->
+                <div class="row mb-20 contentBoxed kpi-container">
+                    <div class="col-sm-3 kpi-col">
+                        <div class="boxDataItem kpi-card green-card">
+                            <div class="kpi-icon"><i class="fas fa-chart-line"></i></div>
+                            <h2 class="titleH">Total ROS</h2>
+                            <h3 class="m-0 mb-4"><span id="ContentPlaceHolder1_lbltotalROS">1574.72</span></h3>
+                            <div class="info-row"><span>Faculty ROS:</span> <span id="ContentPlaceHolder1_lblFacultyROS">1574.72</span></div>
+                            <div class="info-row"><span>Student ROS:</span> <span id="ContentPlaceHolder1_lblStudentROS">0.00</span></div>
+                            <div class="info-row"><span>Avg. ROS / Faculty:</span> <span id="ContentPlaceHolder1_lblAvgFacultyROS">0.38</span></div>
+                            <div class="info-row"><span>Total Publications:</span> <span id="ContentPlaceHolder1_lblTotalPublication">2469</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-3 kpi-col">
+                        <div class="boxDataItem kpi-card red-card">
+                            <div class="kpi-icon"><i class="fas fa-flask"></i></div>
+                            <h2 class="titleH">RES</h2>
+                            <h3 class="m-0 mb-4"><span id="ContentPlaceHolder1_lblTotalRES">142919.51</span></h3>
+                            <div class="info-row"><span>Total Faculty RES:</span> <span id="ContentPlaceHolder1_lblFacultyRES">142919.51</span></div>
+                            <div class="info-row"><span>Total Student RES:</span> <span id="ContentPlaceHolder1_lblStudentROS">0.00</span></div>
+                            <div class="info-row"><span>Avg. Faculty RES:</span> <span id="ContentPlaceHolder1_lblAvgFacultyRES">33.56</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-3 kpi-col">
+                        <div class="boxDataItem kpi-card purple-card">
+                            <div class="kpi-icon"><i class="fas fa-award"></i></div>
+                            <h2 class="titleH">Patents</h2>
+                            <h3 class="m-0 mb-4"><span id="ContentPlaceHolder1_lblTotalPatentCount">309</span></h3>
+                            <div class="info-row"><span>Granted:</span> <span id="ContentPlaceHolder1_lblGrantedPatentCount">4</span></div>
+                            <div class="info-row"><span>Filed:</span> <span id="ContentPlaceHolder1_lblPublishedPatentCount">305</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-3 kpi-col">
+                        <div class="boxDataItem kpi-card orange-card">
+                            <div class="kpi-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                            <h2 class="titleH">Research Grants</h2>
+                            <h3 class="m-0 mb-4"><span id="ContentPlaceHolder1_lblTotalResearchGrants">6</span></h3>
+                            <div class="info-row"><span>Research Grants Count:</span> <span>6</span></div>
+                            <div class="info-row"><span>Consultancy Count:</span> <span id="ContentPlaceHolder1_lblConsultancyCount">11</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Incentives Overview -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="boxDataItem incentive-card">
+                            <div class="incentive-header">
+                                <div class="icon-wrap"><i class="fas fa-wallet"></i></div>
+                                <h2 class="titleH">Incentives Overview</h2>
+                            </div>
+                            <div class="incentive-grid">
+                                <div class="incentive-item total">
+                                    <span class="label">Total Provisional</span>
+                                    <span class="value" id="ContentPlaceHolder1_lbltotalProvisionalIncentive">₹2,56,07,394</span>
+                                </div>
+                                <div class="incentive-item faculty">
+                                    <span class="label">Faculty Claimed</span>
+                                    <span class="value" id="ContentPlaceHolder1_lblFacultyClaimedIncentive">₹78,48,949</span>
+                                </div>
+                                <div class="incentive-item faculty-unclaimed">
+                                    <span class="label">Faculty Unclaimed</span>
+                                    <span class="value" id="ContentPlaceHolder1_lblFacultyUnClaimedIncentive">₹2,28,68,212</span>
+                                </div>
+                                <div class="incentive-item student">
+                                    <span class="label">Student Provisional</span>
+                                    <span class="value" id="ContentPlaceHolder1_lblStudentProvisinalIncentive">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Publications Table -->
+                <div class="commonDivElement boxDataItem mt-20 table-card">
+                    <div class="table-header">
+                        <h2 class="titleH">Top 10 Publications <span class="badge">By RES</span></h2>
+                        <button class="btn btn-outline-primary btn-sm"><i class="fas fa-download"></i> Export</button>
+                    </div>
+                    <div class="recordData">
+                        <div class="table-responsive">
+                            <table class="table modern-table" id="ContentPlaceHolder1_gvPublication">
+                                <thead>
+                                    <tr>
+                                        <th>Author Code</th>
+                                        <th>Author Name</th>
+                                        <th>Title</th>
+                                        <th>Department</th>
+                                        <th>Quartile</th>
+                                        <th>Impact Factor</th>
+                                        <th>RES</th>
+                                        <th>Incentive</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>E15353</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Sanjeev+Kumar&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Sanjeev Kumar</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Design and charge storage mechanisms in MXene compositebased supercapacitors</div></td>
+                                        <td><span class="dept-badge physics">PHYSICS</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>21.8</td>
+                                        <td class="res-val">318</td>
+                                        <td class="incentive-val">₹54,800</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E10796</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Vikas+Sharma&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Vikas Sharma</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Leveraging structural and behavioral models to promote green consumer credit practices...</div></td>
+                                        <td><span class="dept-badge commerce">COMMERCE</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>12.5</td>
+                                        <td class="res-val">225</td>
+                                        <td class="incentive-val">₹45,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E6628</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Yogendra+Narayan&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Yogendra Narayan</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">A Comprehensive Study of Various Hybrid Deep Learning Models for Leukaemia Classification</div></td>
+                                        <td><span class="dept-badge ece">ECE</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>12.1</td>
+                                        <td class="res-val">221</td>
+                                        <td class="incentive-val">₹45,100</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E14283</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Abhishek+Kumar&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Abhishek Kumar</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Evaluating Machine Learning Models for Cardiovascular Disease Prediction</div></td>
+                                        <td><span class="dept-badge cse">CSE</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>12.1</td>
+                                        <td class="res-val">221</td>
+                                        <td class="incentive-val">₹45,100</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E13312</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=D+Sukumar&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>D Sukumar</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Harnessing the future of renewable energy Integrated insights of ocean energy</div></td>
+                                        <td><span class="dept-badge aero">AEROSPACE</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>9.5</td>
+                                        <td class="res-val">195</td>
+                                        <td class="incentive-val">₹42,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E9015</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Neha+Gupta&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Neha Gupta</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Advanced Machine Learning Models for Wireless Sensor Network Optimization</div></td>
+                                        <td><span class="dept-badge physics">PHYSICS</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>8.9</td>
+                                        <td class="res-val">185</td>
+                                        <td class="incentive-val">₹40,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E1248</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Rahul+Mehta&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Rahul Mehta</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Synthesis and characterization of graphene oxide nanoparticles for targeted drug delivery</div></td>
+                                        <td><span class="dept-badge commerce">CHEMISTRY</span></td>
+                                        <td><span class="quartile-badge q1">Q2</span></td>
+                                        <td>6.2</td>
+                                        <td class="res-val">150</td>
+                                        <td class="incentive-val">₹30,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E14032</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Priya+Sen&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Priya Sen</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">A Systematic Review of Blockchain Protocols for Smart Grid Security</div></td>
+                                        <td><span class="dept-badge cse">CSE</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>11.2</td>
+                                        <td class="res-val">215</td>
+                                        <td class="incentive-val">₹44,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E8851</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Arjun+Dev&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Arjun Dev</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Real-time vehicular traffic flow modeling using deep reinforcement learning</div></td>
+                                        <td><span class="dept-badge mech">MECH</span></td>
+                                        <td><span class="quartile-badge q1">Q2</span></td>
+                                        <td>5.5</td>
+                                        <td class="res-val">130</td>
+                                        <td class="incentive-val">₹25,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E11024</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Swati+Roy&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Swati Roy</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Microstructural evolution and mechanical properties of high entropy alloys</div></td>
+                                        <td><span class="dept-badge physics">METALLURGY</span></td>
+                                        <td><span class="quartile-badge q1">Q1</span></td>
+                                        <td>14.1</td>
+                                        <td class="res-val">240</td>
+                                        <td class="incentive-val">₹48,000</td>
+                                    </tr>
+                                </tbody>
+                             </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Patents Table -->
+                <div class="commonDivElement boxDataItem mt-20 table-card">
+                    <div class="table-header">
+                        <h2 class="titleH">Top Patents <span class="badge">By RES Contribution</span></h2>
+                    </div>
+                    <div class="recordData">
+                        <div class="table-responsive">
+                            <table class="table modern-table" id="ContentPlaceHolder1_gvPatent">
+                                <thead>
+                                    <tr>
+                                        <th>Author Code</th>
+                                        <th>Author Name</th>
+                                        <th>Title</th>
+                                        <th>Department</th>
+                                        <th>Year</th>
+                                        <th>RES</th>
+                                        <th>Incentive</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>E2307</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Jagmeet+Singh&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Jagmeet Singh</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">FRAME FOR LIFTING STEPNEY WHEEL IN FOUR WHEELER TRUNK AND METHOD OF USE THEREOF</div></td>
+                                        <td><span class="dept-badge mech">MECH</span></td>
+                                        <td>2024</td>
+                                        <td class="res-val">100</td>
+                                        <td class="incentive-val">₹10,000</td>
+                                        <td><span class="status-badge granted">Granted</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>E10096</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Ashish+Sharma&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Ashish Sharma</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">VEHICLE SECURITY SYSTEM</div></td>
+                                        <td><span class="dept-badge ece">ECE</span></td>
+                                        <td>2025</td>
+                                        <td class="res-val">100</td>
+                                        <td class="incentive-val">₹10,000</td>
+                                        <td><span class="status-badge granted">Granted</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>E6081</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Anu+Kapoor&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Anu Kapoor</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">AICONTROLLED MOBILEENABLED WASHING MACHINE WITH FABRIC RECOGNITION...</div></td>
+                                        <td><span class="dept-badge physics">PHYSICS</span></td>
+                                        <td>2026</td>
+                                        <td class="res-val">10</td>
+                                        <td class="incentive-val">₹0</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>E5512</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Rakesh+Sen&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Rakesh Sen</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">SMART SOLAR WATER PURIFIER WITH AUTOMATED FILTRATION FEEDBACK</div></td>
+                                        <td><span class="dept-badge commerce">CHEM</span></td>
+                                        <td>2025</td>
+                                        <td class="res-val">90</td>
+                                        <td class="incentive-val">₹8,000</td>
+                                        <td><span class="status-badge granted">Granted</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>E1209</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Divya+Malhotra&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Divya Malhotra</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">IOT BASED PATIENT MONITORING WEARABLE FOR CLINICAL WARDS</div></td>
+                                        <td><span class="dept-badge ece">ECE</span></td>
+                                        <td>2026</td>
+                                        <td class="res-val">50</td>
+                                        <td class="incentive-val">₹4,000</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>E9924</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Vikram+Singh&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Vikram Singh</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">EFFICIENT WIND TURBINE BLADE GEOMETRY FOR ULTRA LOW WIND AREAS</div></td>
+                                        <td><span class="dept-badge aero">AERO</span></td>
+                                        <td>2024</td>
+                                        <td class="res-val">10</td>
+                                        <td class="incentive-val">₹0</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grants Table -->
+                <div class="commonDivElement boxDataItem mt-20 mb-20 table-card">
+                    <div class="table-header">
+                        <h2 class="titleH">Top Research Funding / Consultancy</h2>
+                    </div>
+                    <div class="recordData">
+                        <div class="table-responsive">
+                            <table class="table modern-table" id="ContentPlaceHolder1_gvConsultancy">
+                                <thead>
+                                    <tr>
+                                        <th>Author Code</th>
+                                        <th>Author Name</th>
+                                        <th>Title</th>
+                                        <th>Department</th>
+                                        <th>Agency</th>
+                                        <th>Year</th>
+                                        <th>RES</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>E10257</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Manjit+Kour&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Manjit Kour</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Empowering Women in the Unorganized Sector A Study on the Impact of MUDRA Loans...</div></td>
+                                        <td><span class="dept-badge management">MANAGEMENT</span></td>
+                                        <td>Other</td>
+                                        <td>2025</td>
+                                        <td class="res-val">300</td>
+                                        <td class="amount-val">₹7,60,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E17381</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Veeramanickam+M&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Veeramanickam M</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">ANRF Sponsored National Workshop on Large Language Models LLMs and Agentic AI</div></td>
+                                        <td><span class="dept-badge cse">CSE</span></td>
+                                        <td>Other</td>
+                                        <td>2026</td>
+                                        <td class="res-val">100</td>
+                                        <td class="amount-val">₹2,00,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E4973</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Vikas+Chand+Sharma&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Vikas Chand Sharma</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Stress Management and Capacity Building</div></td>
+                                        <td><span class="dept-badge aero">ARCHITECTURE</span></td>
+                                        <td>AICTE</td>
+                                        <td>2025</td>
+                                        <td class="res-val">66.67</td>
+                                        <td class="amount-val">₹2,50,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E14110</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Sunita+Rao&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Sunita Rao</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">DST-SERB Project on Nanotechnology in Organic Agriculture Applications</div></td>
+                                        <td><span class="dept-badge physics">SCIENCES</span></td>
+                                        <td>DST</td>
+                                        <td>2025</td>
+                                        <td class="res-val">250</td>
+                                        <td class="amount-val">₹12,50,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E7851</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Karan+Johar&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Karan Johar</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">Consultancy for Smart Grid Infrastructure Design in Emerging Smart Cities</div></td>
+                                        <td><span class="dept-badge ece">ECE</span></td>
+                                        <td>Tata Power</td>
+                                        <td>2026</td>
+                                        <td class="res-val">150</td>
+                                        <td class="amount-val">₹4,50,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>E11204</td>
+                                        <td>
+                                            <div class="author-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Preeti+Sinha&background=random&rounded=true&size=32" alt="avatar">
+                                                <span>Preeti Sinha</span>
+                                            </div>
+                                        </td>
+                                        <td><div class="title-cell">ICSSR Research Project on Rural Tribal Education & Social Upliftment Programs</div></td>
+                                        <td><span class="dept-badge commerce">HUMANITIES</span></td>
+                                        <td>ICSSR</td>
+                                        <td>2024</td>
+                                        <td class="res-val">80</td>
+                                        <td class="amount-val">₹3,00,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Controller -->
+    <script src="index.js"></script>
+</body>
+</html>

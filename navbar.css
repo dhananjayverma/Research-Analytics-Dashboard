@@ -1,0 +1,205 @@
+/* Authentic CU-IMS Navigation Bar Component Style */
+
+:root {
+    --primary: #DD1717;
+    --text-main: #333333;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc;
+}
+
+/* Navbar Base Bar */
+.premium-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    height: 70px;
+    padding: 0 30px; /* Perfectly matches inner-wrapper padding */
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.menu-toggle,
+.nav-utility-btn {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: #64748b;
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.menu-toggle {
+    color: #475569;
+}
+
+.menu-toggle:hover,
+.nav-utility-btn:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+.nav-utility-btn.hover-primary:hover {
+    color: var(--primary);
+    background: #fef2f2;
+}
+
+.brand-logo-ims {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.brand-logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.brand-logo-ims:hover .brand-logo-img {
+    transform: scale(1.03);
+}
+
+/* Center Search Pill Component */
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-pill-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+}
+
+.search-pill-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 45px 0 20px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13.5px;
+    color: #1e293b;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.search-pill-input::placeholder {
+    color: #64748b;
+    opacity: 0.85;
+}
+
+.search-pill-input:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.search-pill-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(221, 23, 23, 0.08), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.search-pill-icon {
+    position: absolute;
+    right: 16px;
+    color: #64748b;
+    font-size: 14px;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.search-pill-input:focus ~ .search-pill-icon {
+    color: var(--primary);
+}
+
+.nav-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* User Profile Badge */
+.user-profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px;
+    border-radius: 20px;
+    transition: background 0.2s ease;
+}
+
+.user-profile-badge:hover {
+    background: #f8fafc;
+}
+
+.user-profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.user-profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    object-fit: cover;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .search-pill-wrapper {
+        display: none; /* Hide search bar on smaller devices to prevent squishing */
+    }
+    .user-profile-name {
+        display: none; /* Hide text label on mobile */
+    }
+}

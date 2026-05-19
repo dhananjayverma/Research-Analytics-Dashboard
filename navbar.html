@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CU-IMS Navigation Bar</title>
+    <!-- Google Fonts (Primary Typeface: Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Component CSS -->
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+    <!-- Authentic CU-IMS Navigation Bar -->
+    <nav class="premium-navbar">
+        <div class="nav-container">
+            
+            <!-- Left Brand & Sidebar Toggle -->
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="brand-logo-ims">
+                    <img src="./logo.png" class="brand-logo-img" alt="CU-IMS Logo" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=CU+IMS&background=DD1717&color=fff'">
+                </div>
+            </div>
+
+            <!-- Center Search Bar -->
+            <div class="nav-center">
+                <div class="search-pill-wrapper">
+                    <input type="text" class="search-pill-input" placeholder="Search & Bookmark your page" aria-label="Search page">
+                    <i class="fas fa-search search-pill-icon"></i>
+                </div>
+            </div>
+
+            <!-- Right Utilities -->
+            <div class="nav-right">
+                
+                <!-- Notification Bell -->
+                <button class="nav-utility-btn" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                </button>
+
+                <!-- Bookmarks / Diary Icon -->
+                <button class="nav-utility-btn" aria-label="Bookmarks">
+                    <i class="fas fa-book"></i>
+                </button>
+
+                <!-- User Profile badge -->
+                <div class="user-profile-badge">
+                    <span class="user-profile-name">Anjan</span>
+                    <img src="./anjan_avatar.png" class="user-profile-avatar" alt="Anjan Profile Pic" onerror="this.src='https://ui-avatars.com/api/?name=Anjan+Layek&background=DD1717&color=fff'">
+                </div>
+
+                <!-- Home button -->
+                <button class="nav-utility-btn hover-primary" aria-label="Home">
+                    <i class="fas fa-home"></i>
+                </button>
+
+                <!-- Settings button -->
+                <button class="nav-utility-btn hover-primary" aria-label="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+
+            </div>
+
+        </div>
+    </nav>
+
+</body>
+</html>
